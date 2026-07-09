@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import pickle
+import pandas as pd
 
 app = FastAPI(title="Credit Card Customer Segmentation System")
 
@@ -29,3 +30,14 @@ class CustomerData(BaseModel):
 @app.get("/")
 def read_root():
     return {"message": "Welcome to the Credit Card Customer Segmentation System API!"}
+
+
+@app.post("/predict")
+def predict(customer_data: CustomerData):
+    
+    data = pd.DataFrame([customer_data.dict()])
+    
+    prediction = model.predict(data)
+    return {
+        "prediction": int(prediction[0])
+    }
