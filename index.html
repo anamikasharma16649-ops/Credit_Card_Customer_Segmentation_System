@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Customer Segmentation</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Credit Card Customer Segmentation</h1>
+
+    <form id="predictForm">
+
+        <div class="grid">
+
+            <input type="number" step="any" id="BALANCE" placeholder="Balance" required>
+
+            <input type="number" step="any" id="BALANCE_FREQUENCY" placeholder="Balance Frequency" required>
+
+            <input type="number" step="any" id="PURCHASES" placeholder="Purchases" required>
+
+            <input type="number" step="any" id="ONEOFF_PURCHASES" placeholder="One-off Purchases" required>
+
+            <input type="number" step="any" id="INSTALLMENTS_PURCHASES" placeholder="Installments Purchases" required>
+
+            <input type="number" step="any" id="CASH_ADVANCE" placeholder="Cash Advance" required>
+
+            <input type="number" step="any" id="PURCHASES_FREQUENCY" placeholder="Purchases Frequency" required>
+
+            <input type="number" step="any" id="ONEOFF_PURCHASES_FREQUENCY" placeholder="One-off Purchases Frequency" required>
+
+            <input type="number" step="any" id="PURCHASES_INSTALLMENTS_FREQUENCY" placeholder="Installments Purchases Frequency" required>
+
+            <input type="number" step="any" id="CASH_ADVANCE_FREQUENCY" placeholder="Cash Advance Frequency" required>
+
+            <input type="number" id="CASH_ADVANCE_TRX" placeholder="Cash Advance Transactions" required>
+
+            <input type="number" id="PURCHASES_TRX" placeholder="Purchase Transactions" required>
+
+            <input type="number" step="any" id="CREDIT_LIMIT" placeholder="Credit Limit" required>
+
+            <input type="number" step="any" id="PAYMENTS" placeholder="Payments" required>
+
+            <input type="number" step="any" id="MINIMUM_PAYMENTS" placeholder="Minimum Payments" required>
+
+            <input type="number" step="any" id="PRC_FULL_PAYMENT" placeholder="Percentage Full Payment" required>
+
+            <input type="number" id="TENURE" placeholder="Tenure" required>
+
+        </div>
+
+        <button type="submit">Predict Cluster</button>
+
+    </form>
+
+    <div class="result">
+
+        <h2>Prediction</h2>
+
+        <p id="prediction">Waiting for prediction...</p>
+
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

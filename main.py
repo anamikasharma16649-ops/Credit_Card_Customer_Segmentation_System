@@ -2,8 +2,22 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import pickle
 import pandas as pd
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="Credit Card Customer Segmentation System")
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 with open("model.pkl", "rb") as f:
     model = pickle.load(f)
@@ -28,14 +42,13 @@ class CustomerData(BaseModel):
     TENURE: int
 
 @app.get("/")
-def read_root():
-    return {"message": "Welcome to the Credit Card Customer Segmentation System API!"}
-
+def home():
+    return FileResponse("index.html")
 
 @app.post("/predict")
 def predict(customer_data: CustomerData):
     
-    data = pd.DataFrame([customer_data.dict()])
+    data = pd.DataFrame([customer_data.model_dump()])
     
     prediction = model.predict(data)
     return {
