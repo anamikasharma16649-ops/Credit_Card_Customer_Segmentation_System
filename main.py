@@ -25,3 +25,7 @@ class CustomerData(BaseModel):
     MINIMUM_PAYMENTS: float
     PRC_FULL_PAYMENT: float
     TENURE: int
+
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to the Credit Card Customer Segmentation System API!"}
