@@ -48,7 +48,25 @@ def home():
 @app.post("/predict")
 def predict(customer_data: CustomerData):
     
-    data = pd.DataFrame([customer_data.model_dump()])
+    data = pd.DataFrame([{
+        "BALANCE": customer_data.BALANCE,
+        "BALANCE_FREQUENCY": customer_data.BALANCE_FREQUENCY,
+        "PURCHASES": customer_data.PURCHASES,
+        "ONEOFF_PURCHASES": customer_data.ONEOFF_PURCHASES,
+        "INSTALLMENTS_PURCHASES": customer_data.INSTALLMENTS_PURCHASES,
+        "CASH_ADVANCE": customer_data.CASH_ADVANCE,
+        "PURCHASES_FREQUENCY": customer_data.PURCHASES_FREQUENCY,
+        "ONEOFF_PURCHASES_FREQUENCY": customer_data.ONEOFF_PURCHASES_FREQUENCY,
+        "PURCHASES_INSTALLMENTS_FREQUENCY": customer_data.PURCHASES_INSTALLMENTS_FREQUENCY,
+        "CASH_ADVANCE_FREQUENCY": customer_data.CASH_ADVANCE_FREQUENCY,
+        "CASH_ADVANCE_TRX": customer_data.CASH_ADVANCE_TRX,
+        "PURCHASES_TRX": customer_data.PURCHASES_TRX,
+        "CREDIT_LIMIT": customer_data.CREDIT_LIMIT,
+        "PAYMENTS": customer_data.PAYMENTS,
+        "MINIMUM_PAYMENTS": customer_data.MINIMUM_PAYMENTS,
+        "PRC_FULL_PAYMENT": customer_data.PRC_FULL_PAYMENT,
+        "TENURE": customer_data.TENURE
+    }])
     
     prediction = model.predict(data)
     return {
